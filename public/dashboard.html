@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Eco Fill</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-sidebar">🌿</div>
+        <h2>Eco Fill</h2>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <!-- Nav items will be populated by JS based on role -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-text" id="darkModeToggle">🌙 Dark Mode</button>
+        <button class="btn btn-text btn-danger" id="logoutBtn">Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Navbar -->
+      <div class="navbar">
+        <div class="navbar-left">
+          <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="navbar-right">
+          <div class="user-info">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <div class="user-details">
+              <p id="userName">User</p>
+              <small id="userRole" style="color: #666;">Customer</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Content -->
+      <div class="content-wrapper">
+        <!-- Customer Dashboard -->
+        <div id="customerDashboard" class="dashboard-section" style="display: none;">
+          <div class="dashboard-grid">
+            <!-- Stats Cards -->
+            <div class="stats-wrapper">
+              <div class="stat-card">
+                <div class="stat-icon">♻️</div>
+                <div class="stat-content">
+                  <p class="stat-label">Total Refills</p>
+                  <p class="stat-value" id="totalRefills">0</p>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon">💚</div>
+                <div class="stat-content">
+                  <p class="stat-label">Plastic Saved</p>
+                  <p class="stat-value" id="plasticSaved">0 kg</p>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-content">
+                  <p class="stat-label">Money Saved</p>
+                  <p class="stat-value" id="moneySaved">₹0</p>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-content">
+                  <p class="stat-label">Subscription</p>
+                  <p class="stat-value" id="subscription">Free</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Refill Section -->
+            <div class="section-card">
+              <h2>New Refill</h2>
+              <form id="refillForm">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="stationSelect">Select Station</label>
+                    <select id="stationSelect" required>
+                      <option value="">Choose a station...</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="productSelect">Select Product</label>
+                    <select id="productSelect" required>
+                      <option value="">Choose a product...</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="quantityInput">Quantity (ml)</label>
+                    <input type="number" id="quantityInput" placeholder="500" min="100" step="100" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="priceDisplay">Price</label>
+                    <input type="text" id="priceDisplay" disabled placeholder="₹0">
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Create Refill Request</button>
+              </form>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="section-card">
+              <h2>Recent Transactions</h2>
+              <div id="transactionsList" class="transactions-list">
+                <p style="text-align: center; color: #999;">No transactions yet</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Operator Dashboard -->
+        <div id="operatorDashboard" class="dashboard-section" style="display: none;">
+          <div class="dashboard-grid">
+            <!-- Quick Stats -->
+            <div class="stats-wrapper">
+              <div class="stat-card">
+                <div class="stat-icon">💵</div>
+                <div class="stat-content">
+                  <p class="stat-label">Today's Sales</p>
+                  <p class="stat-value" id="operatorTodaySales">₹0</p>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon">📋</div>
+                <div class="stat-content">
+                  <p class="stat-label">Pending Approvals</p>
+                  <p class="stat-value" id="pendingApprovals">0</p>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div class="stat-content">
+                  <p class="stat-label">Inventory (L)</p>
+                  <p class="stat-value" id="inventoryTotal">0</p>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon">🏪</div>
+                <div class="stat-content">
+                  <p class="stat-label">Total Refills</p>
+                  <p class="stat-value" id="operatorTotalRefills">0</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Manage Products -->
+            <div class="section-card">
+              <h2>Manage Products</h2>
+              <div class="product-table-wrapper">
+                <table class="data-table" id="productsTable">
+                  <thead>
+                    <tr>
+                      <th>Product</th>
+                      <th>Stock (ml)</th>
+                      <th>Price/ml</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="operatorProductsList">
+                    <tr><td colspan="4" style="text-align: center; color: #999;">No products</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <button class="btn btn-secondary" onclick="showAddProductForm()">+ Add Product</button>
+            </div>
+
+            <!-- Pending Requests -->
+            <div class="section-card">
+              <h2>Pending Approval Requests</h2>
+              <div id="pendingRequestsList" class="requests-list">
+                <p style="text-align: center; color: #999;">No pending requests</p>
+              </div>
+            </div>
+
+            <!-- Recent Transactions Log -->
+            <div class="section-card">
+              <h2>Transaction Log</h2>
+              <div class="table-wrapper">
+                <table class="data-table" id="logsTable">
+                  <thead>
+                    <tr>
+                      <th>User</th>
+                      <th>Product</th>
+                      <th>Amount</th>
+                      <th>Status</th>
+                      <th>Date</th>
+                    </tr>
+                  </thead>
+                  <tbody id="logsTableBody">
+                    <tr><td colspan="5" style="text-align: center; color: #999;">No transactions</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="dashboard-section" style="display: none;">
+          <div class="dashboard-grid">
+            <!-- Global Analytics -->
+            <div class="stats-wrapper">
+              <div class="stat-card">
+                <div class="stat-icon">🌍</div>
+                <div class="stat-content">
+                  <p class="stat-label">Total Refills</p>
+                  <p class="stat-value" id="adminTotalRefills">0</p>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-content">
+                  <p class="stat-label">Total Revenue</p>
+                  <p class="stat-value" id="adminTotalRevenue">₹0</p>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-content">
+                  <p class="stat-label">Active Users</p>
+                  <p class="stat-value" id="adminTotalUsers">0</p>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon">🏪</div>
+                <div class="stat-content">
+                  <p class="stat-label">Stations</p>
+                  <p class="stat-value" id="adminTotalStations">0</p>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon">♻️</div>
+                <div class="stat-content">
+                  <p class="stat-label">Plastic Saved</p>
+                  <p class="stat-value" id="adminPlasticSaved">0 kg</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Manage Brands -->
+            <div class="section-card">
+              <h2>Manage Brands</h2>
+              <form id="brandForm">
+                <div class="form-row">
+                  <div class="form-group">
+                    <input type="text" id="brandName" placeholder="Brand name" required>
+                  </div>
+                  <div class="form-group">
+                    <select id="brandCategory" required>
+                      <option value="shampoo">Shampoo</option>
+                      <option value="detergent">Detergent</option>
+                      <option value="cleaner">Cleaner</option>
+                      <option value="soap">Soap</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn btn-primary">Add Brand</button>
+                </div>
+              </form>
+              <div id="brandsList" style="margin-top: 15px;"></div>
+            </div>
+
+            <!-- Pending Stations -->
+            <div class="section-card">
+              <h2>Approve Stations</h2>
+              <div id="pendingStationsList" class="stations-list">
+                <p style="text-align: center; color: #999;">No pending stations</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <div id="paymentModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Payment for Refill</h2>
+        <button class="modal-close" onclick="closeModal('paymentModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="text-align: center; margin-bottom: 20px;">
+          <p>Total Amount: <strong id="paymentAmount">₹0</strong></p>
+          <p style="color: #666; font-size: 0.9em;">Pay via UPI</p>
+        </div>
+
+        <div class="qr-placeholder">
+          <div id="qrCode" style="text-align: center; padding: 30px; background: #f0f0f0; border-radius: 8px;">
+            [UPI QR Code Would Appear Here]
+          </div>
+        </div>
+
+        <form id="paymentForm">
+          <div class="form-group">
+            <label for="utrInput">Transaction ID (UTR)</label>
+            <input type="text" id="utrInput" placeholder="Enter 12-digit UTR" required>
+          </div>
+
+          <div class="form-group">
+            <label for="screenshotInput">Payment Screenshot</label>
+            <input type="file" id="screenshotInput" accept="image/*">
+            <small style="color: #666;">Optional: Upload payment screenshot for verification</small>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Submit Payment</button>
+          <button type="button" class="btn btn-secondary btn-full" onclick="closeModal('paymentModal')">Cancel</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (Compat - works with vanilla JS) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  
+  <!-- Firebase Web Config -->
+  <script src="firebase-config.js"></script>
+  
+  <!-- App Script -->
+  <script src="script.js"></script>
+</body>
+</html>

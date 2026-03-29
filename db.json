@@ -1,0 +1,140 @@
+{
+  "users": [
+    {
+      "_id": "user_1",
+      "name": "John Customer",
+      "email": "customer@test.com",
+      "phone": "9999999999",
+      "password": "$2a$10$Example",
+      "role": "customer",
+      "totalRefills": 12,
+      "totalSpent": 3500,
+      "plasticSaved": 45,
+      "subscriptionActive": false
+    },
+    {
+      "_id": "user_2",
+      "name": "Alice Operator",
+      "email": "operator@test.com",
+      "phone": "8888888888",
+      "password": "$2a$10$Example",
+      "role": "operator",
+      "totalRefills": 156,
+      "totalSpent": 45000,
+      "plasticSaved": 850
+    },
+    {
+      "_id": "user_3",
+      "name": "Admin User",
+      "email": "admin@test.com",
+      "phone": "7777777777",
+      "password": "$2a$10$Example",
+      "role": "admin"
+    }
+  ],
+  "stations": [
+    {
+      "_id": "st_1",
+      "name": "Eco Hub Downtown",
+      "location": "Main Street, City Center",
+      "operator_id": "user_2",
+      "isApproved": true,
+      "totalSales": 125000,
+      "totalRefills": 450
+    },
+    {
+      "_id": "st_2",
+      "name": "Green Valley Station",
+      "location": "Valley Road, Suburb",
+      "operator_id": "user_2",
+      "isApproved": true,
+      "totalSales": 85000,
+      "totalRefills": 310
+    },
+    {
+      "_id": "st_3",
+      "name": "Eco Plus Mall",
+      "location": "Shopping Complex, Downtown",
+      "operator_id": "user_2",
+      "isApproved": true,
+      "totalSales": 65000,
+      "totalRefills": 240
+    }
+  ],
+  "brands": [
+    {
+      "_id": "br_1",
+      "name": "EcoWash",
+      "category": "shampoo",
+      "isApproved": true
+    },
+    {
+      "_id": "br_2",
+      "name": "GreenClean",
+      "category": "detergent",
+      "isApproved": true
+    },
+    {
+      "_id": "br_3",
+      "name": "NaturalCare",
+      "category": "soap",
+      "isApproved": true
+    }
+  ],
+  "products": [
+    {
+      "_id": "prod_1",
+      "name": "Shampoo - Herbal",
+      "brand_id": "br_1",
+      "station_id": "st_1",
+      "price_per_ml": 0.5,
+      "stock_ml": 5000,
+      "category": "shampoo",
+      "isAvailable": true
+    },
+    {
+      "_id": "prod_2",
+      "name": "Detergent - Eco",
+      "brand_id": "br_2",
+      "station_id": "st_1",
+      "price_per_ml": 0.45,
+      "stock_ml": 8000,
+      "category": "detergent",
+      "isAvailable": true
+    },
+    {
+      "_id": "prod_3",
+      "name": "Soap - Natural",
+      "brand_id": "br_3",
+      "station_id": "st_2",
+      "price_per_ml": 0.6,
+      "stock_ml": 3000,
+      "category": "soap",
+      "isAvailable": true
+    }
+  ],
+  "transactions": [
+    {
+      "_id": "tr_1",
+      "user_id": "user_1",
+      "station_id": "st_1",
+      "product_id": "prod_1",
+      "quantity_ml": 500,
+      "price": 250,
+      "status": "completed",
+      "paymentStatus": "paid",
+      "createdAt": "2026-03-27T12:39:04.402Z"
+    },
+    {
+      "_id": "tr_2",
+      "user_id": "user_1",
+      "station_id": "st_1",
+      "product_id": "prod_2",
+      "quantity_ml": 250,
+      "price": 112.5,
+      "status": "completed",
+      "paymentStatus": "paid",
+      "createdAt": "2026-03-24T12:39:04.402Z"
+    }
+  ]
+}
